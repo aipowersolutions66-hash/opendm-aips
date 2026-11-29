@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "opendm-aips",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "build": { "command": "npm run build:web" },
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/webhook", "/health", "/favicon.ico", "/admin/oauth/*", "/mcp"]
+  },
+  "rules": [{ "type": "Text", "globs": ["**/*.sql"], "fallthrough": true }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "opendm-aips",
+      "migrations_dir": "migrations","database_id": "f4fe96dc-7b40-4f2c-8a3e-b79f5f1f961c"
+    }
+  ],
+  "triggers": { "crons": ["* * * * *"] }
+}
